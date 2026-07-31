@@ -145,5 +145,9 @@ unset __conda_setup
 export CAPACITOR_ANDROID_STUDIO_PATH=/snap/bin/android-studio
 
 
-# Added by Antigravity CLI installer
-export PATH="/home/ahmed/.local/bin:$PATH"
+eval "$(zoxide init bash --cmd cd)"
+
+
+. "$HOME/.atuin/bin/env"
+eval "$(atuin init bash)"
+alias fd=fdfind
