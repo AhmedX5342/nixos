@@ -185,6 +185,7 @@ do
   -- Clear highlights on search when pressing <Esc> in normal mode
   --  See `:help hlsearch`
   vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+
   -- Move selected lines up/down
   vim.keymap.set('x', 'J', ":move '>+1<CR>gv=gv", { desc = 'Move selection down' })
   vim.keymap.set('x', 'K', ":move '<-2<CR>gv=gv", { desc = 'Move selection up' })
