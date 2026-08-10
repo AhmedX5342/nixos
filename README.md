@@ -7,6 +7,7 @@ My personal NixOS configuration built with **flakes** and **Home Manager**.
 - Nix Flakes
 - Home Manager
 - i3 Window Manager
+- neovim
 - Catppuccin Mocha GTK theme
 - Rofi application launcher and custom applets
 - Polybar
@@ -29,6 +30,7 @@ My personal NixOS configuration built with **flakes** and **Home Manager**.
 ├── hardware-configuration.nix
 └── dotfiles
     ├── i3
+    ├── nvim
     ├── polybar
     ├── rofi
     ├── picom
@@ -58,6 +60,7 @@ The desktop configuration is managed through Home Manager.
 Configurations include:
 
 - i3
+- neovim
 - Polybar
 - Rofi
 - Picom
