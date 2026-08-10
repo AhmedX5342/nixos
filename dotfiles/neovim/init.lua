@@ -92,6 +92,8 @@ do
   -- Enable faster startup by caching compiled Lua modules
   vim.loader.enable()
 
+  vim.opt.runtimepath:append(vim.fn.stdpath 'data' .. '/site')
+
   -- Set <space> as the leader key
   -- See `:help mapleader`
   --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
@@ -397,12 +399,12 @@ do
   }
   ---@diagnostic disable-next-line: missing-fields
   require('tokyonight').setup {
-    transparent = true,
+    -- transparent = true,
 
     styles = {
       comments = { italic = false },
-      sidebars = 'transparent',
-      floats = 'transparent',
+      -- sidebars = 'transparent',
+      -- floats = 'transparent',
     },
 
     plugins = {
@@ -937,7 +939,7 @@ do
 
   -- Ensure basic parsers are installed
   local parsers =
-    { 'bash', 'tsx', 'typescript', 'javascript', 'css', 'json', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+    { 'bash', 'tsx', 'sql', 'typescript', 'javascript', 'css', 'json', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
