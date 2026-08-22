@@ -191,6 +191,8 @@ do
   vim.keymap.set('x', 'K', ":move '<-2<CR>gv=gv", { desc = 'Move selection up' })
 
   vim.keymap.set('n', '<C-p>', '<C-^>', { desc = 'Switch to previous buffer' })
+  -- Escape using jk instead of Esc
+  vim.keymap.set('i', 'jk', '<Esc>', { desc = 'Exit insert mode' })
   -- Diagnostic Config & Keymaps
   --  See `:help vim.diagnostic.Opts`
   vim.diagnostic.config {
@@ -936,8 +938,25 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers =
-    { 'bash', 'tsx', 'sql', 'typescript', 'javascript', 'css', 'json', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+  local parsers = {
+    'bash',
+    'tsx',
+    'sql',
+    'typescript',
+    'javascript',
+    'css',
+    'json',
+    'c',
+    'diff',
+    'html',
+    'lua',
+    'luadoc',
+    'markdown',
+    'markdown_inline',
+    'query',
+    'vim',
+    'vimdoc',
+  }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer

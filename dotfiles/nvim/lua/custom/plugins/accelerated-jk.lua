@@ -11,17 +11,17 @@ require('accelerated-jk').setup {
   acceleration_motions = {},
 
   -- Higher = acceleration kicks in later
-  acceleration_limit = 200,
+  acceleration_limit = 400,
 
   -- Much slower acceleration
   acceleration_table = {
     2,
-    3,
+    2,
     4,
-    5,
+    4,
     6,
     8,
-    10
+    8
   },
 }
 

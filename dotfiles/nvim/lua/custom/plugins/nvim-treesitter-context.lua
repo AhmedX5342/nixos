@@ -4,7 +4,7 @@ vim.pack.add {
 
 require('treesitter-context').setup {
   enable = true,
-  max_lines = 1,
+  max_lines = 5,
   min_window_height = 10,
   line_numbers = true,
   multiline_threshold = 20,
