@@ -98,6 +98,8 @@ alias ahmed-fixcap='xmodmap | grep -i "mod3\|mod4\|hyper"'
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+alias flatten='~/bash-scripts/flatten-copy.sh'
+alias folder-map='~/bash-scripts/folder-map.sh'
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -151,3 +153,9 @@ eval "$(zoxide init bash --cmd cd)"
 . "$HOME/.atuin/bin/env"
 eval "$(atuin init bash)"
 alias fd=fdfind
+
+# supercode
+export PATH="$HOME/.supercode/bin:$PATH"
+
+# opencode
+export PATH=/home/ahmed/.opencode/bin:$PATH
