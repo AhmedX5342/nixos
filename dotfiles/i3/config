@@ -330,3 +330,5 @@ bindsym Print exec flameshot gui --clipboard -p ~/Pictures/screenshots
 # Fade animations using picom
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
 
+# Toggle grayscale screen filter
+bindsym Mod4+g exec --no-startup-id ~/bash-scripts/toggle-grayscale.sh
