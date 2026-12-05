@@ -1,23 +1,24 @@
-#!/usr/bin/env bash
+#!/bin/bash
+
+status() {
+    if [ "$(pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}')" = "yes" ]; then
+        echo "󰍭 "
+    else
+        echo "󰍬 "
+    fi
+}
 
 case "$1" in
     toggle)
-        # Use pactl's built-in toggle function
         pactl set-source-mute @DEFAULT_SOURCE@ toggle
-        # Then show the NEW state
-        MUTED=$(pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}')
-        if [ "$MUTED" = "yes" ]; then
-            echo "󰍭 "
-        else
-            echo "󰍬 "
-        fi
         ;;
     status)
-        MUTED=$(pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}')
-        if [ "$MUTED" = "yes" ]; then
-            echo "󰍭 "
-        else
-            echo "󰍬 "
-        fi
+        status
+        ;;
+    watch)
+        status
+        pactl subscribe | grep --line-buffered "on source #" | while read -r _; do
+            status
+        done
         ;;
 esac
