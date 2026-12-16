@@ -74,7 +74,6 @@
     vim
     wget
     git
-    alacritty
     thunar
     kitty
     btop

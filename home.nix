@@ -93,7 +93,6 @@
 
 		  # Terminal
 		  kitty
-		  alacritty
 
 		  # Shell utilities
 		  fastfetch
