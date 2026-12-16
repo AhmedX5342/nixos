@@ -25,7 +25,10 @@
 		  gedit
 
 		  # Desktop environment
-		  polybar
+		  (polybar.override {
+		    pulseSupport = true;
+		    i3Support = true;
+		  })
 		  rofi
 		  picom
 		  feh
@@ -120,6 +123,19 @@
 	  "polybar/scripts".source = ./dotfiles/polybar/scripts;
 
 	  "picom/picom.conf".source = ./dotfiles/picom/picom.conf;
+	  
+	  # Application configurations
+	  "kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
+	  "alacritty/alacritty.toml".source = ./dotfiles/alacritty/alacritty.toml;
+
+	  # Neovim configuration directory
+	  "nvim" = {
+	    source = ./dotfiles/nvim;
+	    recursive = true;
+	  };
+
+	  # Atuin configuration
+	  "atuin/config.toml".source = ./dotfiles/atuin/config.toml;
 	};
 	
 	xdg.configFile."rofi" = {
