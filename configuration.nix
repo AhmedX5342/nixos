@@ -24,7 +24,7 @@
   services.xserver = {
 	enable = true;
 	autoRepeatDelay = 500;
-	autoRepeatInterval = 60;
+	autoRepeatInterval = 30;
 	xkb = {
 	  layout = "us,ara";
 	  options = "grp:win_space_toggle";
@@ -69,6 +69,9 @@
   };
 
   services.blueman.enable = true;
+  
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
 
   environment.systemPackages = with pkgs; [
     vim
@@ -78,6 +81,12 @@
     kitty
     btop
     curl
+    
+    #Thumbnail support
+    gdk-pixbuf
+    ffmpegthumbnailer
+    ffmpeg-headless
+    evince
   ];
 
   fonts.packages = with pkgs; [
@@ -100,6 +109,10 @@
   };
 
   services.dbus.enable = true;
+
+  services.gnome.gnome-keyring.enable = true;
+  services.gnome.gcr-ssh-agent.enable = false;
+  security.pam.services.ly.enableGnomeKeyring = true;
   
   services.pipewire = {
 	  enable = true;
@@ -112,6 +125,15 @@
   system.stateVersion = "26.05";
   
   programs.dconf.enable = true;
+  
+  # Thunar thumbnail service and settings
+  services.tumbler.enable = true;
+  programs.xfconf.enable = true;
+
+  # Make thumbnailer definitions available system-wide
+  environment.pathsToLink = [
+    "/share/thumbnailers"
+  ];
   
   #Disabling mouse while typing
   services.libinput = {

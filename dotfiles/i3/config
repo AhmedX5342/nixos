@@ -326,7 +326,7 @@ exec --no-startup-id copyq
 bindsym $mod+x exec copyq toggle
 
 # Screenshots
-bindsym Print exec flameshot gui --clipboard -p ~/Pictures/screenshots
+bindsym Print exec flameshot gui --clipboard --path "$HOME/Pictures/screenshots"
 
 # Fade animations using picom
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf

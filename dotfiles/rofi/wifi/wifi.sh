@@ -72,7 +72,7 @@ case "$CHENTRY" in
             # Check if password is needed
             if [[ "$CHENTRY" =~ "WPA" ]] || [[ "$CHENTRY" =~ "WEP" ]]; then
                 # Use default rofi theme to ensure input field appears
-                WIFIPASS=$(rofi -dmenu -password -p "Password for $CHSSID")
+                WIFIPASS=$(rofi -dmenu -password -p "Password" -mesg "Enter the password for <b>${CHSSID}</b>" -theme "${dir}/password.rasi")
                 
                 if [ -n "$WIFIPASS" ]; then
                     nmcli dev wifi con "$CHSSID" password "$WIFIPASS"

@@ -24,7 +24,7 @@
 
 	  bashrcExtra = ''
 	    # Prompt: [user@hostname:directory]$
-	    PS1='[\u@\h:\w]\$ '
+	    PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 
 	    # History
 	    HISTCONTROL=ignoreboth
@@ -76,6 +76,13 @@
 		  copyq
 		  yazi
 		  gedit
+		  nautilus		
+		  file-roller
+		  mpv
+		  shotcut
+		  gimp
+		  imv
+		  kdePackages.okular
 
 		  # Desktop environment
 		  (polybar.override {
@@ -117,6 +124,7 @@
 		  jq
 		  bc
 		  pulseaudio
+		  xclip
 	];
 	
 	programs.git = {
@@ -126,46 +134,37 @@
 	  userEmail = "ahmed.aaaeg@gmail.com";
 	};
 	
-	
 	gtk = {
 	  enable = true;
 	  colorScheme = "dark";
 
 	  theme = {
-	    name = "Catppuccin-Mocha-Standard-Blue-Dark";
-	    package = pkgs.catppuccin-gtk;
+	    name = "Yaru-blue-dark";
+	    package = pkgs.yaru-theme;
 	  };
 
 	  iconTheme = {
-	    name = "Papirus-Dark";
-	    package = pkgs.papirus-icon-theme;
+	    name = "Yaru-blue";
+	    package = pkgs.yaru-theme;
 	  };
 
 	  cursorTheme = {
-	    name = "Adwaita";
-	    package = pkgs.adwaita-icon-theme;
+	    name = "Yaru";
+	    package = pkgs.yaru-theme;
 	  };
 
-	  gtk3.extraConfig = {
-	    gtk-application-prefer-dark-theme = true;
-	  };
-
-	  gtk4.extraConfig = {
-	    gtk-application-prefer-dark-theme = true;
-	  };
+	  gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+	  gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
 	};
 
 	dconf.enable = true;
-
-	dconf.settings = {
-	  "org/gnome/desktop/interface" = {
-	    gtk-theme = "Catppuccin-Mocha-Standard-Blue-Dark";
-	    icon-theme = "Papirus-Dark";
-	    cursor-theme = "Adwaita";
-	    color-scheme = "prefer-dark";
-	  };
+	dconf.settings."org/gnome/desktop/interface" = {
+	  gtk-theme = "Yaru-blue-dark";
+	  icon-theme = "Yaru-blue";
+	  cursor-theme = "Yaru";
+	  color-scheme = "prefer-dark";
 	};
-	
+
 	xdg.configFile = {
 	  "i3/config".source = ./dotfiles/i3/config;
 
@@ -209,11 +208,10 @@
 
 	services.xsettingsd = {
 	  enable = true;
-
 	  settings = {
-	    "Net/ThemeName" = "Catppuccin-Mocha-Standard-Blue-Dark";
-	    "Net/IconThemeName" = "Papirus-Dark";
-	    "Gtk/CursorThemeName" = "Adwaita";
+	    "Net/ThemeName" = "Yaru-blue-dark";
+	    "Net/IconThemeName" = "Yaru-blue";
+	    "Gtk/CursorThemeName" = "Yaru";
 	    "Gtk/FontName" = "Ubuntu 10";
 	  };
 	};
@@ -221,15 +219,14 @@
 	# flameshot
 	services.flameshot = {
 	  enable = true;
-
 	  settings = {
 	    General = {
-	      useX11LegacyScreenshot = true;
-	      captureActiveMonitor = true;
 	      showStartupLaunchMessage = false;
 	    };
 	  };
 	};
+	
+	home.file."Pictures/screenshots/.keep".text = "";
 	
 	# bash tools
 	programs.atuin = {
@@ -240,5 +237,38 @@
 	programs.zoxide = {
 	  enable = true;
 	  enableBashIntegration = true;
+	};
+	
+	# default filemanager: nautilu
+	xdg.mimeApps = {
+	  enable = true;
+	  defaultApplications = {
+	    "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
+	    "application/x-gnome-saved-search" = [ "org.gnome.Nautilus.desktop" ];
+	  };
+	};
+	
+	#dunst for i3 notifications
+	services.dunst = {
+	  enable = true;
+	  settings = {
+	    global = {
+	      width = 350;
+	      height = 150;
+	      offset = "20x50";
+	      origin = "top-right";
+	      corner_radius = 10;
+	      frame_width = 2;
+	      font = "JetBrainsMono Nerd Font 10";
+	      format = "<b>%s</b>\\n%b";
+	      markup = "full";
+	      alignment = "left";
+	      vertical_alignment = "center";
+	      stack_duplicates = true;
+	      show_age_threshold = 60;
+	      mouse_left_click = "close_current";
+	      mouse_right_click = "close_all";
+	    };
+	  };
 	};
 }
