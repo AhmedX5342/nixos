@@ -22,6 +22,7 @@
 		  thunar
 		  copyq
 		  yazi
+		  gedit
 
 		  # Desktop environment
 		  polybar
@@ -57,6 +58,9 @@
 		  xrandr
 		  yad
 		  procps
+		  jq
+		  bc
+		  pulseaudio
 	];
 	
 	programs.git = {

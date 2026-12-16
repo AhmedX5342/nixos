@@ -1,36 +1,52 @@
-#!/usr/bin/env bash
 
-# Configuration - Using coordinates for Cairo
+#!/usr/bin/env bash
+set -euo pipefail
+
 LATITUDE="30.0444"
 LONGITUDE="31.2357"
-METHOD=5  # Egyptian General Authority of Survey
+METHOD=5
 
-# Cache file
-CACHE_FILE="$HOME/.cache/prayer_times.json"
-CACHE_TIME=3600  # Cache for 1 hour
+CACHE_DIR="$HOME/.cache"
+CACHE_FILE="$CACHE_DIR/prayer_times.json"
+CACHE_TIME=3600
 
-# Create cache directory if it doesn't exist
-mkdir -p "$HOME/.cache"
+mkdir -p "$CACHE_DIR"
 
-# Check if cache is still valid
-if [ -f "$CACHE_FILE" ]; then
-    CACHE_AGE=$(($(date +%s) - $(stat -c %Y "$CACHE_FILE" 2>/dev/null || echo 0)))
-    if [ $CACHE_AGE -lt $CACHE_TIME ] && [ -s "$CACHE_FILE" ]; then
+fetch_prayer_times() {
+    curl --fail --silent --show-error --location \
+        --connect-timeout 10 \
+        --max-time 15 \
+        "https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=$METHOD"
+}
+
+# Use cached data if it is less than one hour old.
+if [[ -s "$CACHE_FILE" ]]; then
+    CACHE_AGE=$(( $(date +%s) - $(stat -c %Y "$CACHE_FILE") ))
+
+    if (( CACHE_AGE < CACHE_TIME )) &&
+       jq -e '.code == 200 and .data.timings.Fajr' "$CACHE_FILE" >/dev/null; then
         cat "$CACHE_FILE"
         exit 0
     fi
 fi
 
-# Fetch new data - IMPORTANT: -L flag follows redirects
-RESPONSE=$(curl -sL --connect-timeout 10 --max-time 15 "http://api.aladhan.com/v1/timings?latitude=$LATITUDE&longitude=$LONGITUDE&method=$METHOD")
+# Fetch fresh data.
+RESPONSE=$(fetch_prayer_times) || RESPONSE=""
 
-# Check if curl succeeded
-if [ $? -eq 0 ] && [ ! -z "$RESPONSE" ] && echo "$RESPONSE" | grep -q '"code":200'; then
-    echo "$RESPONSE" > "$CACHE_FILE"
-    echo "$RESPONSE"
-else
-    # If fetch fails, use cache if available
-    if [ -f "$CACHE_FILE" ] && [ -s "$CACHE_FILE" ]; then
-        cat "$CACHE_FILE"
-    fi
+if [[ -n "$RESPONSE" ]] &&
+   jq -e '.code == 200 and .data.timings.Fajr' <<< "$RESPONSE" >/dev/null; then
+    printf '%s\n' "$RESPONSE" > "$CACHE_FILE"
+    printf '%s\n' "$RESPONSE"
+    exit 0
 fi
+
+# Fall back to an existing cache if the API is unavailable.
+if [[ -s "$CACHE_FILE" ]] &&
+   jq -e '.code == 200 and .data.timings.Fajr' "$CACHE_FILE" >/dev/null; then
+    cat "$CACHE_FILE"
+    exit 0
+fi
+
+echo "Unable to retrieve prayer times from Aladhan API." >&2
+exit 1
+
