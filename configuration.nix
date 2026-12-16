@@ -42,6 +42,18 @@
       tree
     ];
   };
+  
+  # Start the SSH agent automatically
+  programs.ssh.startAgent = true;
+
+  # Automatically point GitHub to your specific key
+  programs.ssh.extraConfig = ''
+    Host github.com
+      HostName github.com
+      User git
+      IdentityFile ~/.ssh/id_ed25519
+      IdentitiesOnly yes
+  '';
 
   # Enable firefox
   programs.firefox.enable = true;
