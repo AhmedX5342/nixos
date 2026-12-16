@@ -56,6 +56,7 @@
 		  xmodmap
 		  xrandr
 		  yad
+		  procps
 	];
 	
 	programs.git = {

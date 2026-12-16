@@ -23,8 +23,12 @@
   # services.xserver.enable = true;
   services.xserver = {
 	enable = true;
-	autoRepeatDelay = 200;
-	autoRepeatInterval = 35;
+	autoRepeatDelay = 500;
+	autoRepeatInterval = 60;
+	xkb = {
+	  layout = "us,ara";
+	  options = "grp:win_space_toggle";
+	};
 	windowManager.i3 = {
 		enable = true;
 		extraPackages = with pkgs; [i3status i3lock dmenu];
@@ -109,5 +113,11 @@
   system.stateVersion = "26.05";
   
   programs.dconf.enable = true;
+  
+  #Disabling mouse while typing
+  services.libinput = {
+	  enable = true;
+	  touchpad.disableWhileTyping = true;
+	};
 }
 
