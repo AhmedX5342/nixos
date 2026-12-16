@@ -5,10 +5,63 @@
 	home.homeDirectory = "/home/ahmed";
 	home.stateVersion = "26.05";
 	programs.bash = {
-		enable = true;
-		shellAliases = {
-			btw = "echo I use nixos, btw";
-		};
+	  enable = true;
+
+	  shellAliases = {
+	    btw = "echo I use nixos, btw";
+
+	    ll = "ls -alF";
+	    la = "ls -A";
+	    l = "ls -CF";
+	    fd = "fdfind";
+
+	    ahmed-testmanager = "node '/home/ahmed/programming/projects/MCQ Assessments manager/server.js'";
+	    ahmed-habittracker = "cd '/home/ahmed/programming/projects/habit tracker' && npm run dev";
+	    ahmed-fixcap = "xmodmap | grep -i 'mod3\\|mod4\\|hyper'";
+	    flatten = "~/bash-scripts/flatten-copy.sh";
+	    folder-map = "~/bash-scripts/folder-map.sh";
+	  };
+
+	  bashrcExtra = ''
+	    # Prompt: [user@hostname:directory]$
+	    PS1='[\u@\h:\w]\$ '
+
+	    # History
+	    HISTCONTROL=ignoreboth
+	    HISTSIZE=10000
+	    HISTFILESIZE=20000
+	    shopt -s histappend checkwinsize
+
+	    # NVM
+	    export NVM_DIR="$HOME/.nvm"
+	    [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+	    [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+
+	    # Flutter
+	    export PATH="$PATH:$HOME/flutter-sdk/flutter_linux_3.24.3-stable/flutter/bin"
+
+	    # Rust
+	    [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+	    # Android Studio
+	    export CAPACITOR_ANDROID_STUDIO_PATH=/snap/bin/android-studio
+
+	    # Zoxide
+	    eval "$(zoxide init bash --cmd cd)"
+
+	    # Atuin
+	    eval "$(atuin init bash)"
+
+	    # Supercode
+	    export PATH="$HOME/.supercode/bin:$PATH"
+
+	    # OpenCode
+	    export PATH="$HOME/.opencode/bin:$PATH"
+
+	    # pnpm
+	    export PNPM_HOME="$HOME/.local/share/pnpm"
+	    export PATH="$PNPM_HOME:$PATH"
+	  '';
 	};
 	home.packages = with pkgs; [
 		  # Browsers
