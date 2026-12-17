@@ -125,6 +125,8 @@
 		  bc
 		  pulseaudio
 		  xclip
+		  alsa-utils
+		  pavucontrol
 	];
 	
 	programs.git = {
