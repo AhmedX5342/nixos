@@ -23,8 +23,8 @@
   # services.xserver.enable = true;
   services.xserver = {
 	enable = true;
-	autoRepeatDelay = 500;
-	autoRepeatInterval = 30;
+	autoRepeatDelay = 660;
+	autoRepeatInterval = 40;
 	xkb = {
 	  layout = "us,ara";
 	  options = "grp:win_space_toggle";
