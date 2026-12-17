@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, unstablePkgs, ... }:
 
 {
 	home.username = "ahmed";
@@ -113,7 +113,7 @@
 
 		  # Development
 		  vscode
-		  neovim
+		  unstablePkgs.neovim
 
 		  # Other utilities
 		  xset

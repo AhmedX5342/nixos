@@ -90,6 +90,10 @@ P.S. You can delete this when you're done too. It's your config now! :)
 -- ============================================================
 do
   -- Enable faster startup by caching compiled Lua modules
+
+  vim.loader.enable()
+
+
   vim.loader.enable()
 
   -- Set <space> as the leader key
@@ -333,7 +337,7 @@ end
 ---@return string
 local function gh(repo) return 'https://github.com/' .. repo end
 
--- Store vim.pack lockfile in a writable directory
+-- Store vim.pack lockfile in writable state directory
 local state_dir = vim.fn.stdpath('state')
 vim.fn.mkdir(state_dir, 'p')
 vim.o.packlockfile = state_dir .. '/nvim-pack-lock.json'
