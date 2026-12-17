@@ -1,167 +1,126 @@
 #!/usr/bin/env bash
 
-dir="$HOME/.config/rofi/bluetooth"
-theme="$dir/style-1.rasi"
+theme="$HOME/.config/rofi/bluetooth/style-1.rasi"
+scan_seconds=8
+msg=""
+scanned=0
 
-divider="──────────────"
-back="󰁍 Back"
-
-power_on() {
-    bluetoothctl show | grep -q "Powered: yes"
+menu() { # $1 = prompt, $2 = message, rest = extra rofi args
+    local prompt="$1" mesg="$2"; shift 2
+    rofi -dmenu -i -no-custom -p "$prompt" -mesg "$mesg" -theme "$theme" "$@"
 }
 
-device_connected() {
-    bluetoothctl info "$1" | grep -q "Connected: yes"
+escape() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' <<< "$1"; }
+
+powered() { bluetoothctl show | grep -q "Powered: yes"; }
+has() { bluetoothctl info "$1" | grep -q "$2: yes"; }
+
+# BlueZ uses AA-BB-CC-DD-EE-FF as the name when a device has none
+unnamed() { [[ -z "$1" || "$1" =~ ^([0-9A-Fa-f]{2}[-:]){5}[0-9A-Fa-f]{2}$ ]]; }
+
+scan() {
+    rofi -e "󰂯  Scanning for devices…" -theme "$theme" &
+    local pid=$!
+    bluetoothctl --timeout "$scan_seconds" scan on >/dev/null 2>&1
+    kill "$pid" 2>/dev/null
+    wait "$pid" 2>/dev/null
+    scanned=1
 }
 
-device_paired() {
-    bluetoothctl info "$1" | grep -q "Paired: yes"
-}
-
-device_trusted() {
-    bluetoothctl info "$1" | grep -q "Trusted: yes"
-}
-
-get_status() {
-    if power_on; then
-        echo "Bluetooth is powered on"
-    else
-        echo "Bluetooth is powered off"
+pair_device() {
+    # keep discovery running so BlueZ does not drop the unpaired device
+    bluetoothctl --timeout 20 scan on >/dev/null 2>&1 &
+    local scan_pid=$!
+    sleep 2
+    bluetoothctl --agent NoInputNoOutput pair "$1" >/dev/null 2>&1
+    if has "$1" Paired; then
+        bluetoothctl trust "$1" >/dev/null 2>&1
+        bluetoothctl connect "$1" >/dev/null 2>&1
     fi
+    kill "$scan_pid" 2>/dev/null
 }
 
 device_menu() {
-    local mac="$1"
-    local name="$2"
-    local connected paired trusted chosen
-
+    local mac="$1" name="$2" status="" chosen items
     while true; do
-        if device_connected "$mac"; then
-            connected="󰂯 Disconnect"
+        if has "$mac" Paired; then
+            items=()
+            if has "$mac" Connected; then items+=("󰂲  Disconnect"); else items+=("󰂱  Connect"); fi
+            if has "$mac" Trusted; then items+=("󰦞  Untrust"); else items+=("󰕥  Trust"); fi
+            items+=("󰆴  Forget device")
         else
-            connected="󰂲 Connect"
+            items=("󰐕  Pair and connect")
         fi
+        items+=("󰁍  Back")
 
-        if device_paired "$mac"; then
-            paired="󰂱 Remove pairing"
-        else
-            paired="󰂳 Pair"
-        fi
-
-        if device_trusted "$mac"; then
-            trusted="󰗹 Untrust"
-        else
-            trusted="󰗺 Trust"
-        fi
-
-        chosen=$(printf '%s\n' \
-            "$connected" "$paired" "$trusted" "$divider" "$back" |
-            rofi -dmenu -i -p "$name" -theme "$theme") || return
+        chosen=$(printf '%s\n' "${items[@]}" |
+            menu "$name" "${status:-$(escape "$name")}") || return
+        status=""
 
         case "$chosen" in
-            "$connected")
-                if device_connected "$mac"; then
-                    bluetoothctl disconnect "$mac"
-                else
-                    bluetoothctl connect "$mac"
-                fi
-                ;;
-            "$paired")
-                if device_paired "$mac"; then
-                    bluetoothctl remove "$mac"
-                    return
-                else
-                    bluetoothctl pair "$mac"
-                fi
-                ;;
-            "$trusted")
-                if device_trusted "$mac"; then
-                    bluetoothctl untrust "$mac"
-                else
-                    bluetoothctl trust "$mac"
-                fi
-                ;;
-            "$back"|"")
-                return
-                ;;
+            *Disconnect)
+                bluetoothctl disconnect "$mac" >/dev/null 2>&1
+                has "$mac" Connected && status="Could not disconnect" ;;
+            *"Pair and connect")
+                pair_device "$mac"
+                has "$mac" Connected || status="Pairing or connection failed" ;;
+            *Connect)
+                bluetoothctl connect "$mac" >/dev/null 2>&1
+                sleep 1
+                has "$mac" Connected || status="Connection failed. Is the device on?" ;;
+            *Untrust) bluetoothctl untrust "$mac" >/dev/null 2>&1 ;;
+            *Trust)   bluetoothctl trust "$mac" >/dev/null 2>&1 ;;
+            *"Forget device") bluetoothctl remove "$mac" >/dev/null 2>&1; return ;;
+            *) return ;;
         esac
     done
 }
 
-show_menu() {
-    if ! power_on; then
-        chosen=$(printf '%s\n' "󰂯 Turn Bluetooth On" |
-            rofi -dmenu -i -p "Bluetooth" -theme "$theme")
-
-        if [[ "$chosen" == "󰂯 Turn Bluetooth On" ]]; then
-            bluetoothctl power on
-            show_menu
-        fi
-        return
+while true; do
+    if ! powered; then
+        echo "󰂯  Turn Bluetooth on" |
+            menu "Bluetooth" "${msg:-Bluetooth is off}" >/dev/null || exit 0
+        rfkill unblock bluetooth 2>/dev/null
+        msg=""
+        bluetoothctl power on >/dev/null 2>&1 || msg="Could not power on"
+        sleep 1
+        continue
     fi
 
-    # Scan for nearby devices before opening the menu.
-    bluetoothctl --timeout 10 scan on >/dev/null 2>&1
+    labels=("󰑐  Scan for devices" "󰂲  Turn Bluetooth off")
+    macs=("" "")
+    names=("" "")
+    declare -A is_paired=()
 
-    local -a names=()
-    local -a macs=()
-    local line mac name chosen
-    local -A seen=()
-
-    while IFS= read -r line; do
-        [[ "$line" == Device\ * ]] || continue
-
-        mac=$(awk '{print $2}' <<< "$line")
-        name=$(cut -d ' ' -f 3- <<< "$line")
-
-        [[ -n "$mac" && -n "$name" ]] || continue
-
-        # Give duplicate names unique internal identifiers.
-        local display="$name"
-        if [[ -n "${seen[$name]+x}" ]]; then
-            display="$name (${#names[@]})"
-        fi
-
-        seen["$name"]=1
-        names+=("$display")
-        macs+=("$mac")
-    done < <(bluetoothctl devices)
-
-    local options="󰂯 Turn Bluetooth Off\n󰑐 Scan Again\n$divider\n"
-
-    if (( ${#names[@]} == 0 )); then
-        options+="No devices found\n"
-    else
-        for name in "${names[@]}"; do
-            options+="$name\n"
-        done
-    fi
-
-    chosen=$(printf '%b' "$options" |
-        rofi -dmenu -i -p "Bluetooth" \
-            -mesg "$(get_status)" -theme "$theme") || return
-
-    case "$chosen" in
-        "󰂯 Turn Bluetooth Off")
-            bluetoothctl power off
-            return
-            ;;
-        "󰑐 Scan Again")
-            show_menu
-            return
-            ;;
-        ""|"$divider"|"No devices found")
-            return
-            ;;
-    esac
-
-    for i in "${!names[@]}"; do
-        if [[ "$chosen" == "${names[$i]}" ]]; then
-            device_menu "${macs[$i]}" "${names[$i]}"
-            show_menu
-            return
-        fi
+    mapfile -t paired < <(bluetoothctl devices Paired | sed -n 's/^Device //p')
+    for line in "${paired[@]}"; do
+        mac=${line%% *} name=${line#* }
+        unnamed "$name" && name="Unknown device"
+        is_paired[$mac]=1
+        if has "$mac" Connected; then label="󰂱  $name  (connected)"; else label="󰂯  $name"; fi
+        labels+=("$label") macs+=("$mac") names+=("$name")
     done
-}
 
-show_menu
+    if (( scanned )); then
+        mapfile -t found < <(bluetoothctl devices | sed -n 's/^Device //p')
+        new=0
+        for line in "${found[@]}"; do
+            mac=${line%% *} name=${line#* }
+            [[ -n "${is_paired[$mac]}" ]] && continue
+            unnamed "$name" && continue
+            labels+=("󰐕  $name") macs+=("$mac") names+=("$name")
+            new=1
+        done
+        (( new )) || { labels+=("No new devices found"); macs+=(""); names+=(""); }
+    fi
+
+    i=$(printf '%s\n' "${labels[@]}" |
+        menu "Bluetooth" "${msg:-Bluetooth is on}" -format i) || exit 0
+    msg=""
+
+    case "$i" in
+        0) scan ;;
+        1) bluetoothctl power off >/dev/null 2>&1; exit 0 ;;
+        *) [[ -n "${macs[$i]}" ]] && device_menu "${macs[$i]}" "${names[$i]}" ;;
+    esac
+done

@@ -23,6 +23,7 @@ else
 fi
 # Options
 manual="󰣉 Manual Entry"
+scan="󰑐 Scan"
 divider="---------"
 # Rofi CMD
 rofi_cmd() {
@@ -33,13 +34,21 @@ rofi_cmd() {
 }
 # Show menu
 if [[ "$CONSTATE" =~ "enabled" ]]; then
-    CHENTRY=$(echo -e "$TOGGLE\n$manual\n$divider\n$LIST" | rofi_cmd)
+    CHENTRY=$(echo -e "$TOGGLE\n$scan\n$manual\n$divider\n$LIST" | rofi_cmd)
 else
     CHENTRY=$(echo -e "$TOGGLE" | rofi_cmd)
 fi
 CHSSID=$(echo "$CHENTRY" | sed 's/\s\{2,\}/|/g' | awk -F "|" '{print $1}')
 # Handle selection
 case "$CHENTRY" in
+    "$scan")
+        rofi -e "󰑐  Scanning for networks…" -theme "${dir}/${theme}.rasi" &
+        pid=$!
+        nmcli device wifi list --rescan yes >/dev/null 2>&1
+        kill "$pid" 2>/dev/null
+        wait "$pid" 2>/dev/null
+        exec "$0"
+        ;;
     "$manual")
         MSSID=$(echo "" | rofi -dmenu -p "SSID,password" -theme ${dir}/${theme}.rasi)
         MPASS=$(echo "$MSSID" | awk -F "," '{print $2}')
