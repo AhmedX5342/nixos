@@ -16,6 +16,10 @@
   networking.networkmanager.enable = true;
   #networking.wireless.enable = true;
 
+  # Virtual machines
+  virtualisation.libvirtd.enable = true;
+  programs.virt-manager.enable = true;
+ 
   # Set your time zone.
   time.timeZone = "Africa/Cairo";
 
@@ -41,7 +45,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.ahmed = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "networkmanager" "libvirtd" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];

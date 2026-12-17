@@ -333,6 +333,11 @@ end
 ---@return string
 local function gh(repo) return 'https://github.com/' .. repo end
 
+-- Store vim.pack lockfile in a writable directory
+local state_dir = vim.fn.stdpath('state')
+vim.fn.mkdir(state_dir, 'p')
+vim.o.packlockfile = state_dir .. '/nvim-pack-lock.json'
+
 -- ============================================================
 -- SECTION 4: UI / CORE UX PLUGINS
 -- guess-indent, gitsigns, which-key, colorscheme, todo-comments, mini modules
