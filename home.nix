@@ -4,6 +4,9 @@
 	home.username = "ahmed";
 	home.homeDirectory = "/home/ahmed";
 	home.stateVersion = "26.05";
+	home.sessionPath = [
+	  "$HOME/.local/bin"
+	];
 	programs.bash = {
 	  enable = true;
 
@@ -23,6 +26,9 @@
 	  };
 
 	  bashrcExtra = ''
+	    # Custom scripts
+            export PATH="$HOME/.local/bin:$PATH"
+
 	    # Prompt: [user@hostname:directory]$
 	    PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 
@@ -64,7 +70,7 @@
 
 	    # Open current directory or specified path in Thunar
 	    open() {
-	    	thunar "${@:-.}" >/dev/null 2>&1 &
+	      thunar "''${@:-.}" >/dev/null 2>&1 &
 	    }
 	  '';
 	};
