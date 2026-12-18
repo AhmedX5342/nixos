@@ -95,6 +95,7 @@
 		  imv
 		  kdePackages.okular
 		  gnome-text-editor
+		  loupe
 
 		  # Desktop environment
 		  (polybar.override {
