@@ -18,8 +18,8 @@
 	    ahmed-testmanager = "node '/home/ahmed/programming/projects/MCQ Assessments manager/server.js'";
 	    ahmed-habittracker = "cd '/home/ahmed/programming/projects/habit tracker' && npm run dev";
 	    ahmed-fixcap = "xmodmap | grep -i 'mod3\\|mod4\\|hyper'";
-	    flatten = "~/bash-scripts/flatten.sh";
-	    folder-map = "~/bash-scripts/folder-map.sh";
+	    flatten = "flatten.sh";
+	    folder-map = "folder-map.sh";
 	  };
 
 	  bashrcExtra = ''
@@ -61,6 +61,11 @@
 	    # pnpm
 	    export PNPM_HOME="$HOME/.local/share/pnpm"
 	    export PATH="$PNPM_HOME:$PATH"
+
+	    # Open current directory or specified path in Thunar
+	    open() {
+	    	thunar "${@:-.}" >/dev/null 2>&1 &
+	    }
 	  '';
 	};
 	home.packages = with pkgs; [
@@ -114,8 +119,14 @@
 
 		  # Development
 		  vscode
+		  nodejs
 		  unstablePkgs.neovim
-
+		  unstablePkgs.tree-sitter
+		  pkgs.gcc
+		  pkgs.gnumake
+		  pkgs.curl
+		  pkgs.git
+		  
 		  # Other utilities
 		  xset
 		  xmodmap
@@ -197,17 +208,13 @@
 	    source = ./dotfiles/rofi;
 	    recursive = true;
 	};
-	
-	home.file.".local/bin/mic-toggle.sh" = {
-	  source = ./dotfiles/scripts/mic-toggle.sh;
+
+	# move scripts to ~/.local/bin
+	home.file.".local/bin" = {
+	  source = ./dotfiles/scripts;
+	  recursive = true;
 	  executable = true;
 	};
-	
-	# Laptop display script (for a second monitor)
-	#home.file.".local/bin/display-i3.sh" = {
-	# source = ./scripts/display-i3.sh;
-	#executable = true;
-	#};
 
 	services.xsettingsd = {
 	  enable = true;

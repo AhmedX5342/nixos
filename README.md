@@ -76,20 +76,23 @@ Desktop and user configurations are managed through Home Manager.
 Configurations include:
 
 - i3 window manager
-- Neovim
 - Polybar
+- Neovim
 - Rofi
 - Picom
 - GTK themes and icons
 - Shell utilities
 - Scripts and wallpapers
 
+## Scripts
+scripts in /dotfiles/scripts are copied into ~/.local/bin
+
 ## Virtual Machine Configuration
 
 this repo belongs to the main nixos setup.
-the config for the nixos vm machine lives in nixosVM.
+the config for the nixos vm machine lives in nixosVM (github.com/AhmedX5342/nixosVM)
 
-## Monitors Configuration
+## Monitors Configurations
 use these scripts switch between monitor configs:
 1. Default Monitor Config:
 In this config, if a second monitor is connected, it will be used and the primary monitor (laptop's monitor) will turn off. Otherwise, the primary monitor will stay on.

@@ -76,6 +76,7 @@
   
   services.gvfs.enable = true;
   services.udisks2.enable = true;
+  services.vnstat.enable = true;
 
   environment.systemPackages = with pkgs; [
     vim
