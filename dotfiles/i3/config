@@ -338,4 +338,4 @@ exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
 #exec --no-startup-id ~/bash-scripts/enable-grayscale.sh
 
 # Run Default Monitor Config (NixOS-updated)
-exec_always --no-startup-id $HOME/.local/bin/monitor-default
+exec_always --no-startup-id $HOME/.local/bin/monitor-default.sh
