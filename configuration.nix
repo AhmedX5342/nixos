@@ -85,6 +85,7 @@
     kitty
     btop
     curl
+    ripgrep
     
     #Thumbnail support
     gdk-pixbuf
@@ -124,7 +125,7 @@
 	  pulse.enable = true;
 	  jack.enable = true;
  };
- security.rtkit.enable = true;
+  security.rtkit.enable = true;
 
   system.stateVersion = "26.05";
   

@@ -63,7 +63,9 @@ tiling_drag modifier titlebar
 bindsym $mod+Return exec kitty
 
 # switch keyboard layout
-bindsym $mod+space exec ~/.config/i3/switch_layout.sh
+# uncomment this if not using NixOS
+# keyboards layout are configured in configuration.nix or home.nix (I can't recall which)
+# bindsym $mod+space exec ~/.config/i3/switch_layout.sh
 
 # kill focused window
 bindsym $mod+q kill

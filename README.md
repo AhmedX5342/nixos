@@ -83,3 +83,29 @@ Configurations include:
 - GTK themes and icons
 - Shell utilities
 - Scripts and wallpapers
+
+## Virtual Machine Configuration
+
+this repo belongs to the main nixos setup.
+the config for the nixos vm machine lives in nixosVM.
+
+## Monitors Configuration
+use these scripts switch between monitor configs:
+1. Default Monitor Config:
+In this config, if a second monitor is connected, it will be used and the primary monitor (laptop's monitor) will turn off. Otherwise, the primary monitor will stay on.
+```bash
+monitor-default
+```
+note: the monitor-default script is run everytime i3 reloads (mod + shift + r)
+
+2. VM Monitor Config:
+In this config, the secondary monitor is used as the primary monitor, but workspace 6 is moved to the laptop's screen. Workspace 6 will contain the virtual machine. Also, virtual machine manager is automatically launched in workspace 6 and is ready to start the nixosVM.
+```bash
+monitor-vm
+```
+
+3. Hybrid Monitor Config:
+In this config, the first 5 workspaces are moved to the secondary monitor, while the remaining 3 are moved to the primary monitor (the laptop's monitor).
+```bash
+monitor-hybrid
+```

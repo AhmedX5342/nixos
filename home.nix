@@ -18,7 +18,7 @@
 	    ahmed-testmanager = "node '/home/ahmed/programming/projects/MCQ Assessments manager/server.js'";
 	    ahmed-habittracker = "cd '/home/ahmed/programming/projects/habit tracker' && npm run dev";
 	    ahmed-fixcap = "xmodmap | grep -i 'mod3\\|mod4\\|hyper'";
-	    flatten = "~/bash-scripts/flatten-copy.sh";
+	    flatten = "~/bash-scripts/flatten.sh";
 	    folder-map = "~/bash-scripts/folder-map.sh";
 	  };
 
@@ -83,6 +83,7 @@
 		  gimp
 		  imv
 		  kdePackages.okular
+		  gnome-text-editor
 
 		  # Desktop environment
 		  (polybar.override {
@@ -241,7 +242,7 @@
 	  enableBashIntegration = true;
 	};
 	
-	# default filemanager: nautilu
+	# default filemanager: nautilus
 	xdg.mimeApps = {
 	  enable = true;
 	  defaultApplications = {
@@ -273,4 +274,16 @@
 	    };
 	  };
 	};
+
+	programs.obs-studio = {
+	    enable = true;
+	    plugins = with pkgs.obs-studio-plugins; [
+	      wlrobs
+	      obs-backgroundremoval
+	      obs-pipewire-audio-capture
+	      obs-vaapi
+	      obs-gstreamer
+	      obs-vkcapture
+	    ];
+	  };
 }
