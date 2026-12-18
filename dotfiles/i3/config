@@ -335,4 +335,7 @@ exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
 
 # Toggle grayscale screen filter
 #bindsym Mod4+g exec --no-startup-id ~/bash-scripts/toggle-grayscale.sh
-exec --no-startup-id ~/bash-scripts/enable-grayscale.sh
+#exec --no-startup-id ~/bash-scripts/enable-grayscale.sh
+
+# Run Default Monitor Config (NixOS-updated)
+exec_always --no-startup-id $HOME/.local/bin/monitor-default
