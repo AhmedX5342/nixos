@@ -145,6 +145,7 @@
 		  xclip
 		  alsa-utils
 		  pavucontrol
+		  clementine
 	];
 	
 	programs.git = {
