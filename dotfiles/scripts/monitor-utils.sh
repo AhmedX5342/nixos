@@ -16,8 +16,8 @@ detect_displays() {
 
 configure_both() {
     xrandr \
-        --output "$EXTERNAL_OUTPUT" --mode 1920x1080 --rate 60 --pos 0x0 --primary \
-        --output "$LAPTOP_OUTPUT"   --mode 1920x1080 --rate 144 --pos 1920x0
+        --output "$EXTERNAL_OUTPUT" --mode 1920x1080 --rate 60 --pos 1920x0 --primary \
+        --output "$LAPTOP_OUTPUT"   --mode 1920x1080 --rate 144 --pos 0x0
 }
 
 configure_external_only() {
