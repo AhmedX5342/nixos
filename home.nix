@@ -263,6 +263,14 @@
 	  defaultApplications = {
 	    "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
 	    "application/x-gnome-saved-search" = [ "org.gnome.Nautilus.desktop" ];
+	    # Images
+	    "image/png" = "org.gnome.Loupe.desktop";
+	    "image/jpeg" = "org.gnome.Loupe.desktop";
+	    "image/webp" = "org.gnome.Loupe.desktop";
+	    "image/gif" = "org.gnome.Loupe.desktop";
+
+	    # PDFS
+	    "application/pdf" = [ "org.kde.okular.desktop" ];
 	  };
 	};
 	
