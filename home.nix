@@ -1,312 +1,325 @@
 { config, pkgs, unstablePkgs, ... }:
 
 {
-	home.username = "ahmed";
-	home.homeDirectory = "/home/ahmed";
-	home.stateVersion = "26.05";
-	home.sessionPath = [
-	  "$HOME/.local/bin"
-	];
-	programs.bash = {
-	  enable = true;
+  home.username = "ahmed";
+  home.homeDirectory = "/home/ahmed";
+  home.stateVersion = "26.05";
+  home.sessionPath = [
+    "$HOME/.local/bin"
+  ];
 
-	  shellAliases = {
-	    btw = "echo I use nixos, btw";
+  programs.bash = {
+    enable = true;
 
-	    ll = "ls -alF";
-	    la = "ls -A";
-	    l = "ls -CF";
-	    fd = "fdfind";
+    shellAliases = {
+      btw = "echo I use nixos, btw";
 
-	    ahmed-testmanager = "node '/home/ahmed/programming/projects/MCQ Assessments manager/server.js'";
-	    ahmed-habittracker = "cd '/home/ahmed/programming/projects/habit tracker' && npm run dev";
-	    ahmed-fixcap = "xmodmap | grep -i 'mod3\\|mod4\\|hyper'";
-	    flatten = "flatten.sh";
-	    folder-map = "folder-map.sh";
-	  };
+      ll = "ls -alF";
+      la = "ls -A";
+      l = "ls -CF";
+      fd = "fdfind";
 
-	  bashrcExtra = ''
-	    # Custom scripts
-            export PATH="$HOME/.local/bin:$PATH"
+      ahmed-testmanager = "node '/home/ahmed/programming/projects/MCQ Assessments manager/server.js'";
+      ahmed-habittracker = "cd '/home/ahmed/programming/projects/habit tracker' && npm run dev";
+      ahmed-fixcap = "xmodmap | grep -i 'mod3\\|mod4\\|hyper'";
+      flatten = "flatten.sh";
+      folder-map = "folder-map.sh";
+    };
 
-	    # Prompt: [user@hostname:directory]$
-	    PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+    bashrcExtra = ''
+      # Custom scripts
+      export PATH="$HOME/.local/bin:$PATH"
 
-	    # History
-	    HISTCONTROL=ignoreboth
-	    HISTSIZE=10000
-	    HISTFILESIZE=20000
-	    shopt -s histappend checkwinsize
+      # Prompt: [user@hostname:directory]$
+      PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 
-	    # NVM
-	    export NVM_DIR="$HOME/.nvm"
-	    [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-	    [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+      # History
+      HISTCONTROL=ignoreboth
+      HISTSIZE=10000
+      HISTFILESIZE=20000
+      shopt -s histappend checkwinsize
 
-	    # Flutter
-	    export PATH="$PATH:$HOME/flutter-sdk/flutter_linux_3.24.3-stable/flutter/bin"
+      # NVM
+      export NVM_DIR="$HOME/.nvm"
+      [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+      [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
-	    # Rust
-	    [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+      # Flutter
+      export PATH="$PATH:$HOME/flutter-sdk/flutter_linux_3.24.3-stable/flutter/bin"
 
-	    # Android Studio
-	    export CAPACITOR_ANDROID_STUDIO_PATH=/snap/bin/android-studio
+      # Rust
+      [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-	    # Zoxide
-	    eval "$(zoxide init bash --cmd cd)"
+      # Android Studio
+      export CAPACITOR_ANDROID_STUDIO_PATH=/snap/bin/android-studio
 
-	    # Atuin
-	    eval "$(atuin init bash)"
+      # Zoxide
+      eval "$(zoxide init bash --cmd cd)"
 
-	    # Supercode
-	    export PATH="$HOME/.supercode/bin:$PATH"
+      # Atuin
+      eval "$(atuin init bash)"
 
-	    # OpenCode
-	    export PATH="$HOME/.opencode/bin:$PATH"
+      # Supercode
+      export PATH="$HOME/.supercode/bin:$PATH"
 
-	    # pnpm
-	    export PNPM_HOME="$HOME/.local/share/pnpm"
-	    export PATH="$PNPM_HOME:$PATH"
+      # OpenCode
+      export PATH="$HOME/.opencode/bin:$PATH"
 
-	    # Open current directory or specified path in Thunar
-	    open() {
-	      thunar "''${@:-.}" >/dev/null 2>&1 &
-	    }
-	  '';
-	};
-	home.packages = with pkgs; [
-		  # Browsers
-		  brave
+      # pnpm
+      export PNPM_HOME="$HOME/.local/share/pnpm"
+      export PATH="$PNPM_HOME:$PATH"
 
-		  # Office
-		  libreoffice
+      # Open current directory or specified path in Thunar
+      open() {
+        thunar "''${@:-.}" >/dev/null 2>&1 &
+      }
+    '';
+  };
 
-		  # File manager and utilities
-		  baobab
-		  thunar
-		  copyq
-		  yazi
-		  gedit
-		  nautilus		
-		  file-roller
-		  mpv
-		  shotcut
-		  gimp
-		  imv
-		  kdePackages.okular
-		  gnome-text-editor
-		  loupe
+  home.packages = with pkgs; [
+    # Browsers
+    brave
 
-		  # Desktop environment
-		  (polybar.override {
-		    pulseSupport = true;
-		    i3Support = true;
-		  })
-		  rofi
-		  picom
-		  feh
-		  brightnessctl
-		  playerctl
-		  networkmanagerapplet
-		  dex
-		  betterlockscreen
+    # Office
+    libreoffice
 
-		  # Terminal
-		  kitty
+    # File manager and utilities
+    baobab
+    thunar
+    copyq
+    yazi
+    gedit
+    nautilus
+    file-roller
+    mpv
+    shotcut
+    gimp
+    imv
+    kdePackages.okular
+    gnome-text-editor
+    loupe
 
-		  # Shell utilities
-		  fastfetch
+    # Desktop environment
+    (polybar.override {
+      pulseSupport = true;
+      i3Support = true;
+    })
+    rofi
+    picom
+    feh
+    brightnessctl
+    playerctl
+    networkmanagerapplet
+    dex
+    betterlockscreen
 
-		  # Themes
-		  papirus-icon-theme
-		  adwaita-icon-theme
-		  gnome-themes-extra
-		  gsettings-desktop-schemas
-		  catppuccin-gtk
+    # Terminal
+    kitty
 
-		  # Development
-		  vscode
-		  nodejs
-		  unstablePkgs.neovim
-		  unstablePkgs.tree-sitter
-		  pkgs.gcc
-		  pkgs.gnumake
-		  pkgs.curl
-		  pkgs.git
-		  
-		  # Other utilities
-		  xset
-		  xmodmap
-		  xrandr
-		  yad
-		  procps
-		  jq
-		  bc
-		  pulseaudio
-		  xclip
-		  alsa-utils
-		  pavucontrol
-		  clementine
-	];
-	
-	programs.git = {
-	  enable = true;
+    # Shell utilities
+    fastfetch
 
-	  userName = "Ahmed Ayman";
-	  userEmail = "ahmed.aaaeg@gmail.com";
-	};
-	
-	gtk = {
-	  enable = true;
-	  colorScheme = "dark";
+    # Themes
+    papirus-icon-theme
+    adwaita-icon-theme
+    gnome-themes-extra
+    gsettings-desktop-schemas
+    catppuccin-gtk
 
-	  theme = {
-	    name = "Yaru-blue-dark";
-	    package = pkgs.yaru-theme;
-	  };
+    # Development
+    vscode
+    nodejs
+    unstablePkgs.neovim
+    unstablePkgs.tree-sitter
+    pkgs.gcc
+    pkgs.gnumake
+    pkgs.curl
+    pkgs.git
 
-	  iconTheme = {
-	    name = "Yaru-blue";
-	    package = pkgs.yaru-theme;
-	  };
+    # Other utilities
+    xset
+    xmodmap
+    xrandr
+    yad
+    procps
+    jq
+    bc
+    pulseaudio
+    xclip
+    alsa-utils
+    pavucontrol
+    clementine
+  ];
 
-	  cursorTheme = {
-	    name = "Yaru";
-	    package = pkgs.yaru-theme;
-	  };
+  programs.git = {
+    enable = true;
 
-	  gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
-	  gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
-	};
+    userName = "Ahmed Ayman";
+    userEmail = "ahmed.aaaeg@gmail.com";
+  };
 
-	dconf.enable = true;
-	dconf.settings."org/gnome/desktop/interface" = {
-	  gtk-theme = "Yaru-blue-dark";
-	  icon-theme = "Yaru-blue";
-	  cursor-theme = "Yaru";
-	  color-scheme = "prefer-dark";
-	};
+  gtk = {
+    enable = true;
+    colorScheme = "dark";
 
-	xdg.configFile = {
-	  "i3/config".source = ./dotfiles/i3/config;
+    theme = {
+      name = "Yaru-blue-dark";
+      package = pkgs.yaru-theme;
+    };
 
-	  "polybar/config.ini".source = ./dotfiles/polybar/config.ini;
+    iconTheme = {
+      name = "Yaru-blue";
+      package = pkgs.yaru-theme;
+    };
 
-	  "polybar/launch.sh".source = ./dotfiles/polybar/launch.sh;
+    cursorTheme = {
+      name = "Yaru";
+      package = pkgs.yaru-theme;
+    };
 
-	  "polybar/scripts".source = ./dotfiles/polybar/scripts;
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+    gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
+  };
 
-	  "picom/picom.conf".source = ./dotfiles/picom/picom.conf;
-	  
-	  # Application configurations
-	  "kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
-	  "alacritty/alacritty.toml".source = ./dotfiles/alacritty/alacritty.toml;
+  dconf.enable = true;
+  dconf.settings."org/gnome/desktop/interface" = {
+    gtk-theme = "Yaru-blue-dark";
+    icon-theme = "Yaru-blue";
+    cursor-theme = "Yaru";
+    color-scheme = "prefer-dark";
+  };
 
-	  # Neovim configuration directory
-	  "nvim" = {
-	    source = ./dotfiles/nvim;
-	    recursive = true;
-	  };
+  xdg.configFile = {
+    "i3/config".source = ./dotfiles/i3/config;
 
-	  # Atuin configuration
-	  "atuin/config.toml".source = ./dotfiles/atuin/config.toml;
-	};
-	
-	xdg.configFile."rofi" = {
-	    source = ./dotfiles/rofi;
-	    recursive = true;
-	};
+    "polybar/config.ini".source = ./dotfiles/polybar/config.ini;
 
-	# move scripts to ~/.local/bin
-	home.file.".local/bin" = {
-	  source = ./dotfiles/scripts;
-	  recursive = true;
-	  executable = true;
-	};
+    # Scripts need the executable bit, otherwise polybar and rofi get "Permission denied"
+    "polybar/launch.sh" = {
+      source = ./dotfiles/polybar/launch.sh;
+      executable = true;
+    };
 
-	services.xsettingsd = {
-	  enable = true;
-	  settings = {
-	    "Net/ThemeName" = "Yaru-blue-dark";
-	    "Net/IconThemeName" = "Yaru-blue";
-	    "Gtk/CursorThemeName" = "Yaru";
-	    "Gtk/FontName" = "Ubuntu 10";
-	  };
-	};
-	
-	# flameshot
-	services.flameshot = {
-	  enable = true;
-	  settings = {
-	    General = {
-	      showStartupLaunchMessage = false;
-	    };
-	  };
-	};
-	
-	home.file."Pictures/screenshots/.keep".text = "";
-	
-	# bash tools
-	programs.atuin = {
-	  enable = true;
-	  enableBashIntegration = true;
-	};
+    "polybar/scripts" = {
+      source = ./dotfiles/polybar/scripts;
+      recursive = true;
+      executable = true;
+    };
 
-	programs.zoxide = {
-	  enable = true;
-	  enableBashIntegration = true;
-	};
-	
-	# default filemanager: nautilus
-	xdg.mimeApps = {
-	  enable = true;
-	  defaultApplications = {
-	    "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
-	    "application/x-gnome-saved-search" = [ "org.gnome.Nautilus.desktop" ];
-	    # Images
-	    "image/png" = "org.gnome.Loupe.desktop";
-	    "image/jpeg" = "org.gnome.Loupe.desktop";
-	    "image/webp" = "org.gnome.Loupe.desktop";
-	    "image/gif" = "org.gnome.Loupe.desktop";
+    "picom/picom.conf".source = ./dotfiles/picom/picom.conf;
 
-	    # PDFS
-	    "application/pdf" = [ "org.kde.okular.desktop" ];
-	  };
-	};
-	
-	#dunst for i3 notifications
-	services.dunst = {
-	  enable = true;
-	  settings = {
-	    global = {
-	      width = 350;
-	      height = 150;
-	      offset = "20x50";
-	      origin = "top-right";
-	      corner_radius = 10;
-	      frame_width = 2;
-	      font = "JetBrainsMono Nerd Font 10";
-	      format = "<b>%s</b>\\n%b";
-	      markup = "full";
-	      alignment = "left";
-	      vertical_alignment = "center";
-	      stack_duplicates = true;
-	      show_age_threshold = 60;
-	      mouse_left_click = "close_current";
-	      mouse_right_click = "close_all";
-	    };
-	  };
-	};
+    # Application configurations
+    "kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
+    "alacritty/alacritty.toml".source = ./dotfiles/alacritty/alacritty.toml;
 
-	programs.obs-studio = {
-	    enable = true;
-	    plugins = with pkgs.obs-studio-plugins; [
-	      wlrobs
-	      obs-backgroundremoval
-	      obs-pipewire-audio-capture
-	      obs-vaapi
-	      obs-gstreamer
-	      obs-vkcapture
-	    ];
-	  };
+    # Neovim configuration directory
+    "nvim" = {
+      source = ./dotfiles/nvim;
+      recursive = true;
+    };
+
+    # Atuin configuration
+    "atuin/config.toml".source = ./dotfiles/atuin/config.toml;
+
+    # Rofi (launchers and scripts must be executable; .rasi themes being +x is harmless)
+    "rofi" = {
+      source = ./dotfiles/rofi;
+      recursive = true;
+      executable = true;
+    };
+  };
+
+  # move scripts to ~/.local/bin
+  home.file.".local/bin" = {
+    source = ./dotfiles/scripts;
+    recursive = true;
+    executable = true;
+  };
+
+  services.xsettingsd = {
+    enable = true;
+    settings = {
+      "Net/ThemeName" = "Yaru-blue-dark";
+      "Net/IconThemeName" = "Yaru-blue";
+      "Gtk/CursorThemeName" = "Yaru";
+      "Gtk/FontName" = "Ubuntu 10";
+    };
+  };
+
+  # flameshot
+  services.flameshot = {
+    enable = true;
+    settings = {
+      General = {
+        showStartupLaunchMessage = false;
+      };
+    };
+  };
+
+  home.file."Pictures/screenshots/.keep".text = "";
+
+  # bash tools
+  programs.atuin = {
+    enable = true;
+    enableBashIntegration = true;
+  };
+
+  programs.zoxide = {
+    enable = true;
+    enableBashIntegration = true;
+  };
+
+  # default filemanager: nautilus
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
+      "application/x-gnome-saved-search" = [ "org.gnome.Nautilus.desktop" ];
+
+      # Images
+      "image/png" = "org.gnome.Loupe.desktop";
+      "image/jpeg" = "org.gnome.Loupe.desktop";
+      "image/webp" = "org.gnome.Loupe.desktop";
+      "image/gif" = "org.gnome.Loupe.desktop";
+
+      # PDFs
+      "application/pdf" = [ "org.kde.okular.desktop" ];
+    };
+  };
+
+  # dunst for i3 notifications
+  services.dunst = {
+    enable = true;
+    settings = {
+      global = {
+        width = 350;
+        height = 150;
+        offset = "20x50";
+        origin = "top-right";
+        corner_radius = 10;
+        frame_width = 2;
+        font = "JetBrainsMono Nerd Font 10";
+        format = "<b>%s</b>\\n%b";
+        markup = "full";
+        alignment = "left";
+        vertical_alignment = "center";
+        stack_duplicates = true;
+        show_age_threshold = 60;
+        mouse_left_click = "close_current";
+        mouse_right_click = "close_all";
+      };
+    };
+  };
+
+  programs.obs-studio = {
+    enable = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+      obs-vaapi
+      obs-gstreamer
+      obs-vkcapture
+    ];
+  };
 }
